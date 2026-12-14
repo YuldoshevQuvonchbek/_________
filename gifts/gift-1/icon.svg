@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a0e44"/>
+      <stop offset="55%" stop-color="#100520"/>
+      <stop offset="100%" stop-color="#04010a"/>
+    </radialGradient>
+    <radialGradient id="roseGlow" cx="50%" cy="42%" r="35%">
+      <stop offset="0%" stop-color="#ff3b6f" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#ff004c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ff004c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5d0"/>
+      <stop offset="30%" stop-color="#d4a63c"/>
+      <stop offset="70%" stop-color="#845a16"/>
+      <stop offset="100%" stop-color="#f5d47a"/>
+    </linearGradient>
+    <linearGradient id="petal1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d79"/>
+      <stop offset="50%" stop-color="#e60045"/>
+      <stop offset="100%" stop-color="#8b0024"/>
+    </linearGradient>
+    <linearGradient id="petal2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b8e"/>
+      <stop offset="60%" stop-color="#d6003b"/>
+      <stop offset="100%" stop-color="#66001a"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Background with rounded corners for PWA -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Royal Golden Outer & Inner Filigree Border -->
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#goldBorder)" stroke-width="4" stroke-opacity="0.85"/>
+  <rect x="30" y="30" width="452" height="452" rx="86" fill="none" stroke="url(#goldBorder)" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.5"/>
+
+  <!-- Corner Golden Accents -->
+  <circle cx="60" cy="60" r="5" fill="#f5d47a"/>
+  <circle cx="452" cy="60" r="5" fill="#f5d47a"/>
+  <circle cx="60" cy="452" r="5" fill="#f5d47a"/>
+  <circle cx="452" cy="452" r="5" fill="#f5d47a"/>
+
+  <!-- Sparkles & Dust -->
+  <circle cx="120" cy="140" r="3" fill="#fff5d0" opacity="0.7"/>
+  <circle cx="390" cy="150" r="2.5" fill="#fff5d0" opacity="0.8"/>
+  <circle cx="150" cy="310" r="2" fill="#ff8da8" opacity="0.7"/>
+  <circle cx="370" cy="290" r="3" fill="#fff5d0" opacity="0.7"/>
+  <path d="M256,70 L259,82 L271,85 L259,88 L256,100 L253,88 L241,85 L253,82 Z" fill="#fff2b2" opacity="0.85"/>
+  <path d="M140,200 L142,208 L150,210 L142,212 L140,220 L138,212 L130,210 L138,208 Z" fill="#ffb3c9" opacity="0.7"/>
+  <path d="M370,195 L372,203 L380,205 L372,207 L370,215 L368,207 L360,205 L368,203 Z" fill="#ffb3c9" opacity="0.7"/>
+
+  <!-- Rose Ambient Glow -->
+  <circle cx="256" cy="225" r="140" fill="url(#roseGlow)"/>
+
+  <!-- Rose Stem & Leaves -->
+  <path d="M256,260 Q254,320 256,365" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <!-- Left Leaf -->
+  <path d="M254,310 Q210,310 195,290 Q225,280 254,302 Z" fill="url(#leafGrad)"/>
+  <!-- Right Leaf -->
+  <path d="M256,325 Q300,325 318,308 Q288,295 256,318 Z" fill="url(#leafGrad)"/>
+
+  <!-- Detailed Layered Glowing Rose Blossom -->
+  <g id="rosePetals" filter="url(#goldShadow)">
+    <!-- Outer Petals -->
+    <path d="M256,280 C180,280 160,215 190,175 C215,140 256,160 256,160 C256,160 297,140 322,175 C352,215 332,280 256,280 Z" fill="url(#petal2)"/>
+    <path d="M180,210 C165,245 195,275 240,278 C215,260 200,235 205,210 Z" fill="url(#petal1)" opacity="0.9"/>
+    <path d="M332,210 C347,245 317,275 272,278 C297,260 312,235 307,210 Z" fill="url(#petal1)" opacity="0.9"/>
+    
+    <!-- Mid Petals Cup -->
+    <path d="M210,180 C210,145 256,135 256,170 C256,135 302,145 302,180 C302,225 256,250 210,180 Z" fill="url(#petal1)"/>
+    <path d="M225,175 C240,150 272,150 287,175 C295,195 275,225 256,230 C237,225 217,195 225,175 Z" fill="url(#petal2)"/>
+    
+    <!-- Rose Heart Core Spiral -->
+    <ellipse cx="256" cy="182" rx="28" ry="22" fill="#ff265c"/>
+    <path d="M242,180 C242,168 270,168 270,180 C270,192 246,190 252,180 Z" fill="#ffe0eb"/>
+    <!-- Dewdrop Highlight -->
+    <circle cx="248" cy="176" r="3" fill="#ffffff" opacity="0.9"/>
+    <circle cx="272" cy="210" r="2.5" fill="#ffffff" opacity="0.85"/>
+  </g>
+
+  <!-- Royal Medallion: Q ♥ S -->
+  <g transform="translate(156, 395)">
+    <!-- Shadow -->
+    <rect x="0" y="3" width="200" height="56" rx="28" fill="#000000" opacity="0.5"/>
+    <!-- Pill background -->
+    <rect x="0" y="0" width="200" height="56" rx="28" fill="#120624" stroke="url(#goldBorder)" stroke-width="2.5"/>
+    <rect x="4" y="4" width="192" height="48" rx="24" fill="none" stroke="#f5d47a" stroke-width="1" stroke-opacity="0.4"/>
+    <!-- Text Q -->
+    <text x="50" y="37" font-family="'Cinzel', Georgia, serif" font-size="28" font-weight="700" fill="#fff5d0" text-anchor="middle">Q</text>
+    <!-- Heart Symbol -->
+    <path d="M100,38 L94,31 C89,26 94,20 99,22 C100,23 100,24 100,24 C100,24 100,23 101,22 C106,20 111,26 106,31 Z" fill="#ff265c" transform="scale(1.3) translate(-23, -7)"/>
+    <!-- Text S -->
+    <text x="150" y="37" font-family="'Cinzel', Georgia, serif" font-size="28" font-weight="700" fill="#fff5d0" text-anchor="middle">S</text>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sabinam — Virtual Ayiqcha Olami 🧸💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top HUD -->
+  <header id="hud" class="hidden">
+    <div class="hud-pill">
+      <span class="hud-icon">🧸</span>
+      <span class="hud-title">Sabinam Olami</span>
+    </div>
+    <div class="hud-right">
+      <div class="hud-pill" id="progress-pill">
+        <span>🖼️</span>
+        <span id="progress-text">0 / 17</span>
+      </div>
+      <button class="hud-btn" id="letter-shortcut-btn" title="Asosiy tilakni ochish">💌</button>
+      <button class="hud-btn" id="music-btn" title="Musiqa">🔇</button>
+    </div>
+  </header>
+
+  <!-- Hint Toast -->
+  <div id="hint-toast" class="hidden">
+    <span id="hint-text">Rasmga yaqinlashib tomosha qiling ✨</span>
+  </div>
+
+  <!-- Nearby Action Button (for quick tap on mobile/desktop) -->
+  <button id="nearby-btn" class="hidden">
+    <span>🖼️ Rasmni ochish</span>
+  </button>
+
+  <!-- Mobile Virtual Joystick -->
+  <div id="joystick-zone" class="hidden">
+    <div id="joystick-base">
+      <div id="joystick-knob"></div>
+    </div>
+  </div>
+
+  <!-- Controls Help (Desktop) -->
+  <div id="controls-help" class="hidden">
+    <span>⌨️ Yurish: <b>WASD</b> / <b>Strelkalar</b></span>
+    <span>•</span>
+    <span>🖱️ Kamerani burish: <b>Sichqoncha</b></span>
+  </div>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-screen" class="overlay">
+    <div class="glass-card welcome-card">
+      <div class="welcome-emoji">🧸💖</div>
+      <h1>Salom, Sabinam!</h1>
+      <p class="welcome-sub">
+        Sen uchun kichik, lekin mehrga to‘la virtual olam yaratdim.
+        Yoqimtoy ayiqchani yurgizib, rasmlarimizni tomosha qil — oxirida esa yurakcha ichida senga atalgan so‘zlarim bor.
+      </p>
+      <button id="start-btn" class="primary-btn">Sayohatni boshlash ✨</button>
+      <p class="tiny-note">Telefonda joystik, kompyuterda esa strelka tugmalari bilan boshqaring</p>
+    </div>
+  </div>
+
+  <!-- Photo Viewer Modal -->
+  <div id="photo-modal" class="overlay hidden">
+    <div class="glass-card photo-card">
+      <button id="close-photo-btn" class="close-btn" aria-label="Yopish">✕</button>
+      <div class="photo-frame-wrap">
+        <img id="modal-photo-img" src="" alt="Xotira rasmi" />
+      </div>
+      <div class="photo-caption-wrap">
+        <span id="modal-photo-badge" class="photo-badge">1 / 16</span>
+        <p id="modal-photo-caption"></p>
+      </div>
+      <div class="photo-actions">
+        <button id="prev-photo-btn" class="secondary-btn">← Oldingi</button>
+        <button id="next-photo-btn" class="primary-btn small-btn">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Love Letter Modal -->
+  <div id="letter-modal" class="overlay hidden">
+    <div id="hearts-burst"></div>
+    <div class="glass-card letter-card">
+      <button id="close-letter-btn" class="close-btn" aria-label="Yopish">✕</button>
+      <div class="letter-heart">💖</div>
+      <h2>Mening Sabinamga...</h2>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        Sen mening shunchaki sevgilim emassan — sen mening xotirjamligim, baxtim va borlig‘imsan.
+        “Sabinam” deganimda yuragim tinchlanadi, chunki sen — faqat menikisan.
+        Hayotimning eng go‘zal insoni, doim kulib yur.
+      </p>
+      <div class="letter-footer">Cheksiz mehr bilan 🧸✨</div>
+      <button id="continue-explore-btn" class="primary-btn">Olamda aylanishni davom ettirish</button>
+    </div>
+  </div>
+
+  <!-- Gift Portal Modal -->
+  <div id="gift-modal" class="overlay hidden">
+    <div class="gift-frame-container">
+      <button id="close-gift-btn" class="gift-back-btn">← Ayiqcha olamiga qaytish</button>
+      <iframe id="gift-iframe" src="" title="1-Sovg‘am"></iframe>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=6"></script>
+</body>
+</html>
