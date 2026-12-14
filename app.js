@@ -556,7 +556,7 @@ const bear = createCuteBear();
 bear.position.set(0, 0, 7.5);
 bear.rotation.y = Math.PI;
 scene.add(bear);
-camera.position.set(0, 4.1, 13.6);
+camera.position.set(0, 2.45, 13.8);
 
 // Central Glowing Heart Shrine
 function createHeartMesh() {
@@ -996,7 +996,7 @@ createBeautyAndBeastCorridor();
 // Input & Camera Controls
 const keys = {};
 let camYaw = 0;
-let camPitch = 0.32;
+let camPitch = 0.14;
 let isDragging = false;
 let lastPointerX = 0;
 let lastPointerY = 0;
@@ -1031,7 +1031,7 @@ window.addEventListener('pointermove', (e) => {
   lastPointerX = e.clientX;
   lastPointerY = e.clientY;
   camYaw -= dx * 0.0055;
-  camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.004, 0.12, 0.85);
+  camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.004, 0.04, 0.72);
   lastOrbitTime = clock.getElapsedTime();
 });
 
@@ -1121,7 +1121,7 @@ function openPhotoModal(index) {
 
   if (!visitedPhotos.has(index)) {
     visitedPhotos.add(index);
-    progressText.textContent = `${visitedPhotos.size} / ${PHOTOS.length}`;
+    if (progressText) progressText.textContent = `${visitedPhotos.size} / ${PHOTOS.length}`;
     photoFrames[index].badgeOrb.material.color.setHex(0xffd166);
     if (visitedPhotos.size === PHOTOS.length) {
       hintText.textContent = 'Barcha rasmlar ko‘rildi! Endi yurakchani yoki Sovg‘alar yo‘lagini oching 💖';
@@ -1370,7 +1370,7 @@ function animate() {
       while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
       while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
       camYaw += yawDiff * Math.min(1, dt * 1.5);
-      camPitch += (0.32 - camPitch) * Math.min(1, dt * 1.2);
+      camPitch += (0.14 - camPitch) * Math.min(1, dt * 1.2);
     }
 
     // Waddle animation
@@ -1434,10 +1434,10 @@ function animate() {
     nearbyBtn.classList.add('hidden');
   }
 
-  // Smooth follow camera (instant during drag so mouse orbit never lags or stutters)
+  // Smooth follow camera (eye-level behind bear looking toward the photo frames)
   const camDist = 6.5;
   const camTargetX = bear.position.x + Math.sin(camYaw) * camDist * Math.cos(camPitch);
-  const camTargetY = bear.position.y + 1.9 + Math.sin(camPitch) * camDist;
+  const camTargetY = bear.position.y + 1.55 + Math.sin(camPitch) * camDist;
   const camTargetZ = bear.position.z + Math.cos(camYaw) * camDist * Math.cos(camPitch);
 
   if (isDragging) {
@@ -1445,7 +1445,7 @@ function animate() {
   } else {
     camera.position.lerp(new THREE.Vector3(camTargetX, camTargetY, camTargetZ), Math.min(1, dt * 10));
   }
-  camera.lookAt(bear.position.x, bear.position.y + 1.4, bear.position.z);
+  camera.lookAt(bear.position.x, bear.position.y + 2.15, bear.position.z);
 
   renderer.render(scene, camera);
 }
